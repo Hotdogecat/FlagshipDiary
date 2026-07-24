@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlagshipDiary - Contact & Profile</title>
+    <link rel="stylesheet" href="Contact.css">
+</head>
+<body>
+    <div class="main-bg-wrapper">
+        <div class="main-bg-tint-overlay"></div>
+    </div>
+
+<header class="navbar">
+    <div class="logo">FlagshipDiary</div>
+    <nav>
+        <ul class="nav-links">
+            <li><a href="(2)Home.html" class="nav-item">Home</a></li>
+            <li><a href="(3)Timeline.html" class="nav-item">Timeline</a></li>
+            <li><a href="(4)About.html" class="nav-item">About</a></li>
+            <li class="dropdown">
+                <a href="#" class="dropbtn">Shop ▾</a>
+                <div class="dropdown-content">
+                    <a href="https://amazon.com" target="_blank">Amazon</a>
+                    <a href="https://shopee.ph" target="_blank">Shopee</a>
+                    <a href="https://lazada.com.ph" target="_blank">Lazada</a>
+                    <a href="https://datablitz.com.ph" target="_blank">DataBlitz</a>
+                    <a href="https://gamextreme.ph" target="_blank">GameXtreme</a>
+                </div>
+            </li>
+            <li><a href="(5)Contact.html" class="nav-item active ">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+    <main class="contact-section-box">
+        <div class="contact-glass-card animate-fade-in">
+            <div class="tab-controls-row">
+                <button class="tab-toggle-btn active-tab-style" onclick="toggleContactView('form-tab-panel', this)">Message</button>
+                <button class="tab-toggle-btn" onclick="toggleContactView('profile-tab-panel', this)">Get Info</button>
+            </div>
+            <div id="form-tab-panel" class="tab-view-content active-panel-view">
+                <h2 class="contact-title">Get in Touch</h2>
+                <form id="custom-contact-form" class="contact-form" novalidate onsubmit="return validateContactForm(event)">
+                    <div class="input-group">
+                        <input type="text" id="form-username" placeholder="Your Name" pattern="^[A-Za-z\s]+$" required autocomplete="off">
+                        <div class="error-msg-hint" id="error-username"></div>
+                    </div>
+                    <div class="input-group">
+                        <input type="email" id="form-email" placeholder="Your Email" required autocomplete="off">
+                        <div class="error-msg-hint" id="error-email"></div>
+                    </div>
+                    <div class="input-group">
+                        <input type="tel" id="form-mobile" placeholder="Mobile Number" pattern="^[0-9]+$" minlength="7" maxlength="15" required autocomplete="off">
+                        <div class="error-msg-hint" id="error-mobile"></div>
+                    </div>
+                    <div class="input-group">
+                        <textarea id="form-message" rows="3" placeholder="Your Message..." required></textarea>
+                        <div class="error-msg-hint" id="error-message"></div>
+                    </div>
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+            <div id="profile-tab-panel" class="tab-view-content">
+                <h2 class="contact-title">Profile Details</h2>
+                <div class="profile-data-layout">
+                    <div class="profile-data-row">
+                        <span class="profile-label-tag">Name</span>
+                        <p class="profile-value-text text-highlight-cyan">Enthusiast</p>
+                    </div>
+                    <div class="profile-data-row">
+                        <span class="profile-label-tag">Address</span>
+                        <p class="profile-value-text">Pulong Santol, Porac, Pampanga, Philippines.</p>
+                    </div>
+                    <div class="profile-data-row">
+                        <span class="profile-label-tag">Mobile Number</span>
+                        <p class="profile-value-text monospace-font">09*********</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+    <script>
+        function toggleContactView(targetPanelId, activeBtnElement) {
+            document.querySelectorAll('.tab-view-content').forEach(function(view) {
+                view.classList.remove('active-panel-view');
+            });
+            document.querySelectorAll('.tab-toggle-btn').forEach(function(btn) {
+                btn.classList.remove('active-tab-style');
+            });
+            document.getElementById(targetPanelId).classList.add('active-panel-view');
+            activeBtnElement.classList.add('active-tab-style');
+        }
+
+        function validateContactForm(event) {
+            event.preventDefault(); 
+            
+            let isFormValid = true;
+
+            document.querySelectorAll('.error-msg-hint').forEach(el => el.innerHTML = "");
+            document.querySelectorAll('.contact-form input, .contact-form textarea').forEach(el => el.classList.remove('input-field-error'));
+            const inputs = [
+                { id: 'form-username', errId: 'error-username', name: 'Name', patternMsg: 'Please use letters and spaces only.' },
+                { id: 'form-email', errId: 'error-email', name: 'Email', patternMsg: 'Please include an "@" and a valid domain extension.' },
+                { id: 'form-mobile', errId: 'error-mobile', name: 'Mobile Number', patternMsg: 'Please enter digits only (Minimum 7 numbers).' },
+                { id: 'form-message', errId: 'error-message', name: 'Message', patternMsg: '' }
+            ];
+
+            inputs.forEach(item => {
+                const element = document.getElementById(item.id);
+                const errorBox = document.getElementById(item.errId);
+
+                if (element.validity.valueMissing) {
+                    isFormValid = false;
+                    element.classList.add('input-field-error');
+                    errorBox.innerHTML = "&#10060; " + item.name + " is a required field.";
+                } 
+
+                else if (element.validity.typeMismatch || element.validity.patternMismatch || element.validity.tooShort) {
+                    isFormValid = false;
+                    element.classList.add('input-field-error');
+                    errorBox.innerHTML = "&#10060; Invalid format. " + item.patternMsg;
+                }
+            });
+
+            if (isFormValid) {
+                alert("Standard validation successful! Transmitting securely...");
+                document.getElementById('custom-contact-form').reset();
+            }
+            return isFormValid;
+        }
+    </script>
+
+    <footer class="portal-global-footer">
+        <p>&copy; 2026 FlagshipDiary. All historical hardware archives reserved.</p>
+    </footer>
+
+</body>
+</html>

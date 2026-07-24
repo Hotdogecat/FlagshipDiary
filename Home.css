@@ -1,0 +1,415 @@
+* {
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    scroll-behavior: smooth;
+}
+
+body { 
+    color: #ffffff; 
+    background-color: #000000; 
+    overflow-x: hidden;
+}
+
+
+.main-video-wrapper { 
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%; 
+    z-index: -2; 
+}
+
+.main-video-asset { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+}
+
+.main-video-tint-overlay { 
+    position: absolute; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%; 
+    background: rgba(0, 0, 0, 0.65); 
+    z-index: -1; 
+}
+
+
+.main-navbar-container {
+    position: fixed; 
+    top: 0; 
+    width: 100%; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    padding: 20px 50px; 
+    background: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent); 
+    z-index: 10;
+}
+
+.main-navbar-logo { 
+    font-size: 24px; 
+    font-weight: bold; 
+    letter-spacing: 1px; 
+}
+
+.main-navbar-links { 
+    display: flex; 
+    list-style: none; 
+    align-items: center; 
+}
+
+.main-navbar-links li { 
+    margin-left: 30px; 
+}
+
+
+.main-navbar-links .main-nav-item {
+    color: #ffffff; 
+    text-decoration: none; 
+    font-size: 18px; 
+    transition: color 0.3s ease; 
+    position: relative; 
+    padding-bottom: 6px;
+}
+
+.main-navbar-links .main-nav-item::after {
+    content: ''; 
+    position: absolute; 
+    bottom: 0; 
+    left: 0; 
+    width: 0; 
+    height: 2px;
+    background-color: #00bcd4; 
+    box-shadow: 0 0 8px rgba(0, 188, 212, 0.8); 
+    transition: width 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.main-navbar-links .main-nav-item:hover::after { 
+    width: 100%; 
+}
+
+.main-navbar-links .main-nav-item:hover {
+    color: #00bcd4; 
+}
+
+
+.main-dropdown-wrapper { 
+    position: relative; 
+    display: inline-block; 
+}
+
+.main-dropdown-wrapper .main-dropdown-trigger-btn { 
+    color: #ffffff; 
+    text-decoration: none; 
+    font-size: 18px; 
+    transition: color 0.3s ease; 
+    padding-bottom: 6px; 
+}
+
+.main-dropdown-wrapper:hover .main-dropdown-trigger-btn { 
+    color: #00bcd4; 
+}
+
+.main-dropdown-content-box {
+    display: block; 
+    position: absolute; 
+    background-color: rgba(20, 20, 20, 0.95); 
+    min-width: 160px; 
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.5);
+    border-radius: 8px; 
+    margin-top: 10px; 
+    overflow: hidden; 
+    border: 1px solid rgba(255,255,255,0.1); 
+    opacity: 0; 
+    visibility: hidden;
+    transform: translateY(15px); 
+    transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+                transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+                visibility 0.4s;
+}
+
+.main-dropdown-content-box a { 
+    color: white; 
+    padding: 12px 16px; 
+    text-decoration: none; 
+    display: block; 
+    font-size: 15px; 
+    transition: background 0.3s, color 0.3s; 
+}
+
+.main-dropdown-content-box a:hover { 
+    background-color: #00bcd4; 
+    color: #000000; 
+}
+
+.main-dropdown-wrapper:hover .main-dropdown-content-box { 
+    opacity: 1; 
+    visibility: visible; 
+    transform: translateY(0); 
+}
+
+
+.main-hero-content-view { 
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center; 
+    text-align: center; 
+    height: 100vh; 
+    padding: 0 20px; 
+    position: relative;
+    z-index: 2;
+}
+
+@keyframes heroFadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.main-hero-subtitle-text { 
+    font-size: 32px !important; 
+    max-width: 950px; 
+    margin-bottom: 45px; 
+    line-height: 1.5; 
+    font-weight: 600 !important; 
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+    letter-spacing: 0.5px;
+    animation: heroFadeInUp 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.main-hero-explore-btn { 
+    display: inline-block; 
+    padding: 16px 60px; 
+    font-size: 24px; 
+    color: #ffffff; 
+    text-decoration: none; 
+    border: 2px solid #ffffff; 
+    border-radius: 50px; 
+    text-transform: uppercase; 
+    letter-spacing: 2px; 
+    animation: heroFadeInUp 1.2s cubic-bezier(0.25, 1, 0.5, 1) 0.4s forwards;
+    opacity: 0; 
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease; 
+}
+
+.main-hero-explore-btn:hover { 
+    background-color: #ffffff;
+    color: #000000; 
+    transform: scale(1.05) !important;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.4); 
+}
+
+
+.whats-new-backdrop-wrapper {
+    width: 100%; 
+    background-color: #0a0b0e !important; 
+    padding: 80px 20px 100px 20px;
+    display: flex; 
+    justify-content: center; 
+    position: relative; 
+    z-index: 5 !important;
+}
+
+.whats-new-master-black-bg {
+    width: 100%; 
+    max-width: 1200px; 
+    background-color: #000000 !important;
+    padding: 45px 35px; 
+    border-radius: 4px; 
+    border: 1px solid rgba(255, 255, 255, 0.02);
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.95);
+}
+
+.whats-new-global-title { 
+    text-align: center; 
+    font-size: 28px; 
+    color: #ffffff; 
+    font-weight: 800; 
+    letter-spacing: 3px; 
+    text-transform: uppercase; 
+    margin-bottom: 50px; 
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05); 
+    padding-bottom: 15px; 
+}
+
+.brand-showcase-group { 
+    margin-bottom: 65px; 
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.05); 
+    padding-bottom: 50px; 
+}
+
+.brand-showcase-group:last-child { 
+    margin-bottom: 0; 
+    border-bottom: none; 
+    padding-bottom: 0; 
+}
+
+.brand-section-header { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    margin-bottom: 20px; 
+}
+
+.brand-indicator-tag {
+    font-weight: 800; 
+    font-size: 13px; 
+    letter-spacing: 1.5px; 
+    text-transform: uppercase; 
+    padding: 5px 12px; 
+    border-radius: 3px; 
+}
+
+.brand-indicator-tag.amd-color { background-color: rgba(237, 28, 36, 0.15); color: #ff5252; }
+.brand-indicator-tag.intel-color { background-color: rgba(0, 104, 181, 0.15); color: #4da6ff; }
+.brand-indicator-tag.nvidia-color { background-color: rgba(118, 185, 0, 0.15); color: #8ae600; }
+.brand-era-spec { font-size: 13px; color: #5d6d7e; letter-spacing: 0.5px; font-weight: 300; }
+
+.brand-layout-split { 
+    display: grid; 
+    grid-template-columns: 1.4fr 1fr; 
+    gap: 25px; 
+}
+
+.feature-main-card { 
+    background-color: #07070a; 
+    border: 1px solid rgba(255, 255, 255, 0.02); 
+    border-radius: 4px; 
+    overflow: hidden; 
+    display: flex; 
+    flex-direction: column; 
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); 
+}
+
+.feature-main-card:hover, 
+.sub-story-row-card:hover { 
+    transform: translateY(-4px); 
+    border-color: rgba(255, 255, 255, 0.1); 
+}
+
+.media-box-placeholder { 
+    width: 100%; 
+    height: 250px; 
+    position: relative; 
+    padding: 20px; 
+    display: flex; 
+    flex-direction: column; 
+    justify-content: space-between; 
+}
+
+.amd-cpu-bg {
+    background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.85)), url('amd-cpu.jpg') no-repeat center center / cover !important;
+    border-bottom: 2px solid #ff4d4d;
+}
+.amd-gpu-bg {
+    background: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.7)), url('amd-gpu.jpg') no-repeat center center / cover !important;
+}
+.amd-fsr-bg {
+    background: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.7)), url('amd-fsr.jpg') no-repeat center center / cover !important;
+}
+
+.intel-image-bg {
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.9)), url('intel-cpu.jpg') no-repeat center center / cover !important;
+    border-bottom: 2px solid #3399ff;
+}
+.intel-gpu-bg {
+    background: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.7)), url('intel-gpu.jpg') no-repeat center center / cover !important;
+}
+.intel-combo-bg {
+    background: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.7)), url('intel-combo.jpg') no-repeat center center / cover !important;
+}
+
+.nvidia-gpu-bg {
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.9)), url('nvidia-gpu.jpg') no-repeat center center / cover !important;
+    border-bottom: 2px solid #76b900;
+}
+.nvidia-dlss-bg {
+    background: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.7)), url('nvidia-dlss.jpg') no-repeat center center / cover !important;
+}
+.nvidia-gsync-bg {
+    background: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.7)), url('gsync-logo.jpg') no-repeat center center / cover !important;
+}
+
+.media-tag-label { 
+    font-family: monospace; 
+    font-size: 12px; 
+    color: #888888; 
+    text-transform: lowercase; 
+}
+
+.placeholder-inner-title { 
+    font-size: 26px; 
+    font-weight: 800; 
+    text-transform: uppercase; 
+    letter-spacing: 1px; 
+    color: rgba(255, 255, 255, 0.85); 
+}
+
+.card-text-summary { 
+    padding: 25px 20px; 
+}
+
+.card-text-summary h3, 
+.sub-card-text h3 { 
+    font-size: 16px; 
+    font-weight: 600; 
+    line-height: 1.5; 
+    color: #ffffff; 
+    margin-bottom: 12px; 
+}
+
+.card-footer-tag { 
+    font-size: 11px; 
+    color: #888888; 
+    letter-spacing: 0.5px; 
+    text-transform: uppercase; 
+    font-weight: 500; 
+}
+
+
+.sub-stories-stack { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 20px; 
+}
+
+.sub-story-row-card { 
+    background-color: #07070a; 
+    border: 1px solid rgba(255, 255, 255, 0.02); 
+    border-radius: 4px; 
+    overflow: hidden; 
+    display: flex; 
+    height: calc(50% - 10px); 
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sub-media-thumb { 
+    width: 140px; 
+    flex-shrink: 0;
+    background-size: cover !important;
+    background-position: center !important;
+    padding: 15px;
+    display: flex;
+    align-items: flex-start;
+}
+
+.sub-card-text {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+}
+@media (max-width: 900px) {
+}
